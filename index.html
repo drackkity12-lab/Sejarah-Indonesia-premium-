@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simplestudio - Sejarah Indonesia</title>
+
+<style>
+body{
+  margin:0;
+  font-family:sans-serif;
+  background:#020617;
+  color:white;
+}
+
+/* NAV */
+nav{
+  position:fixed;
+  width:100%;
+  background:#000;
+  padding:10px;
+  display:flex;
+  justify-content:space-between;
+  z-index:999;
+}
+
+.logo{
+  font-weight:bold;
+  color:#38bdf8;
+}
+
+nav a{
+  color:white;
+  margin:0 5px;
+  font-size:12px;
+  text-decoration:none;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  background:url('https://images.unsplash.com/photo-1524492412937-b28074a5d7da') center/cover;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.hero h1{
+  font-size:2em;
+}
+
+.hero p{
+  opacity:0.8;
+}
+
+.btn{
+  margin-top:15px;
+  padding:10px 20px;
+  background:#38bdf8;
+  border:none;
+  border-radius:8px;
+  color:black;
+}
+
+/* SECTION */
+section{
+  padding:60px 20px;
+  max-width:800px;
+  margin:auto;
+}
+
+.card{
+  background:#0f172a;
+  padding:20px;
+  border-radius:15px;
+  margin-bottom:20px;
+  opacity:0;
+  transform:translateY(40px);
+  transition:0.6s;
+}
+
+.card.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+img{
+  width:100%;
+  border-radius:10px;
+}
+
+/* FOOTER */
+footer{
+  background:#000;
+  text-align:center;
+  padding:20px;
+  font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">Simplestudio</div>
+<div>
+<a href="#materi">Materi</a>
+<a href="#about">Tentang</a>
+</div>
+</nav>
+
+<div class="hero">
+<h1>Sejarah Indonesia Interaktif 🇮🇩</h1>
+<p>Belajar sejarah jadi lebih menarik & modern</p>
+<button class="btn">Mulai Belajar</button>
+</div>
+
+<section id="materi">
+
+<div class="card">
+<h2>Nusantara</h2>
+<p>Wilayah awal Indonesia yang strategis dalam perdagangan dunia.</p>
+<img src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Nusantara_map.jpg"
+onerror="this.src='https://via.placeholder.com/800x400'">
+</div>
+
+<div class="card">
+<h2>Kerajaan</h2>
+<p>Sriwijaya dan Majapahit berjaya dalam sejarah Indonesia.</p>
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Borobudur-Nothwest-view.jpg"
+onerror="this.src='https://via.placeholder.com/800x400'">
+</div>
+
+<div class="card">
+<h2>Penjajahan</h2>
+<p>Bangsa Eropa datang dan menjajah Indonesia.</p>
+<img src="https://upload.wikimedia.org/wikipedia/commons/0/0c/Dutch_East_India_Company.png"
+onerror="this.src='https://via.placeholder.com/800x400'">
+</div>
+
+<div class="card">
+<h2>Kemerdekaan</h2>
+<p>Indonesia merdeka pada 17 Agustus 1945.</p>
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/3b/Proclamation_of_Indonesian_Independence.jpg"
+onerror="this.src='https://via.placeholder.com/800x400'">
+</div>
+
+</section>
+
+<section id="about">
+<div class="card show">
+<h2>Tentang Produk</h2>
+<p>
+Website ini dibuat oleh Simplestudio untuk membantu pembelajaran sejarah Indonesia
+dengan cara yang lebih modern, interaktif, dan tidak membosankan.
+</p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Simplestudio | Desain simpel dan menarik</p>
+<p>📧 drackkity12@gmail.com | 📱 085894961497</p>
+</footer>
+
+<script>
+const cards = document.querySelectorAll('.card');
+
+window.addEventListener('scroll', () => {
+  let trigger = window.innerHeight * 0.85;
+  cards.forEach(card => {
+    if(card.getBoundingClientRect().top < trigger){
+      card.classList.add('show');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
